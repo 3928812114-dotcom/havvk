@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAAVK 哈夫克集团 · 资源平等型社会</title>
+<style>
+  :root{
+    --bg:#070b12;
+    --bg2:#0d1420;
+    --panel:#111a28;
+    --panel2:#162234;
+    --line:#223247;
+    --cyan:#f2a63a;
+    --cyan-dim:#8a5a1d;
+    --gold:#c9a24a;
+    --text:#e6eef7;
+    --muted:#8ea2b8;
+    --danger:#e0564b;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7;
+    background-image:
+      linear-gradient(rgba(242,166,58,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(242,166,58,.05) 1px,transparent 1px);
+    background-size:44px 44px;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{width:min(1180px,92%);margin:0 auto;}
+  .mono{font-family:var(--mono);}
+
+  /* ===== 顶栏 ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(7,11,18,.88);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .mark{width:34px;height:auto;flex:none;display:block;}
+  .brand .name{font-family:var(--mono);font-weight:700;letter-spacing:.18em;font-size:1.05rem;}
+  .brand .name small{display:block;font-size:.6rem;color:var(--muted);letter-spacing:.3em;}
+  .nav-links{display:flex;gap:26px;list-style:none;}
+  .nav-links a{color:var(--muted);font-size:.9rem;letter-spacing:.05em;transition:color .2s;position:relative;}
+  .nav-links a:hover,.nav-links a.active{color:var(--cyan);}
+  .nav-links a.active::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:2px;background:var(--cyan);}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);font-size:1.3rem;padding:6px 10px;border-radius:6px;cursor:pointer;}
+
+  /* ===== 通用 ===== */
+  .page{padding:56px 0 80px;min-height:70vh;}
+  .eyebrow{font-family:var(--mono);color:var(--cyan);letter-spacing:.3em;font-size:.75rem;text-transform:uppercase;margin-bottom:14px;}
+  h1{font-size:2.6rem;line-height:1.25;margin-bottom:18px;}
+  h2{font-size:1.7rem;margin-bottom:12px;}
+  .lead{color:var(--muted);max-width:640px;font-size:1.05rem;}
+  .grid{display:grid;gap:22px;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:26px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--cyan-dim);}
+  .card .tag{font-family:var(--mono);font-size:.7rem;color:var(--gold);letter-spacing:.2em;}
+  .card h3{margin:10px 0 8px;font-size:1.15rem;}
+  .card p{color:var(--muted);font-size:.93rem;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;}
+  .btn{display:inline-block;padding:13px 28px;border-radius:6px;font-size:.92rem;letter-spacing:.08em;transition:all .2s;}
+  .btn-primary{background:var(--cyan);color:#1c1204;font-weight:600;}
+  .btn-primary:hover{background:#ffc257;}
+  .btn-lg{padding:16px 38px;font-size:1.05rem;}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+  .corner{position:absolute;width:18px;height:18px;border-color:var(--cyan-dim);border-style:solid;}
+  .corner.tl{top:10px;left:10px;border-width:1px 0 0 1px;}
+  .corner.br{bottom:10px;right:10px;border-width:0 1px 1px 0;}
+
+  /* ===== 品牌大 logo 横幅（纯色背景） ===== */
+  .brand-banner{
+    background:var(--bg2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    display:flex;justify-content:center;align-items:center;
+    padding:38px 20px;margin-bottom:38px;
+  }
+  .brand-banner img{height:120px;width:auto;display:block;}
+
+  /* ===== Hero ===== */
+  .hero{padding:90px 0 60px;position:relative;}
+  .hero-banner{
+    min-height:74vh;
+    background:
+      linear-gradient(100deg,rgba(7,11,18,.94) 0%,rgba(7,11,18,.78) 42%,rgba(7,11,18,.4) 100%),
+      url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CXzUbGjfpoQu7pxcUpgcfYuUnol") center/cover no-repeat;
+  }
+  .hero-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 20%,transparent 40%,rgba(7,11,18,.7));pointer-events:none;}
+  .hero-banner .wrap{position:relative;z-index:1;}
+  .hero h1 .accent{color:var(--cyan);}
+  .hero .stamp{
+    display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);
+    color:var(--muted);font-size:.78rem;letter-spacing:.25em;margin-bottom:22px;
+    border:1px solid var(--line);padding:8px 14px;border-radius:4px;
+  }
+  .hero .stamp .dot{width:8px;height:8px;background:var(--danger);border-radius:50%;box-shadow:0 0 10px var(--danger);}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;}
+  .stat{border-left:2px solid var(--cyan-dim);padding-left:18px;}
+  .stat .num{font-family:var(--mono);font-size:1.7rem;color:var(--cyan);}
+  .stat .lbl{color:var(--muted);font-size:.85rem;margin-top:4px;}
+
+  /* ===== 时间线 ===== */
+  .timeline{position:relative;margin-top:30px;padding-left:28px;}
+  .timeline::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--line);}
+  .tl-item{position:relative;padding:0 0 28px 22px;}
+  .tl-item::before{content:"";position:absolute;left:-27px;top:8px;width:13px;height:13px;border:2px solid var(--cyan);background:var(--bg);border-radius:50%;}
+  .tl-item .yr{font-family:var(--mono);color:var(--gold);font-size:.85rem;letter-spacing:.15em;}
+  .tl-item h3{margin:6px 0 4px;font-size:1.05rem;}
+  .tl-item p{color:var(--muted);font-size:.92rem;}
+
+  /* ===== 人物 ===== */
+  .person .avatar{
+    width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--cyan-dim),var(--panel2));
+    display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:14px;
+  }
+  .person .role{font-family:var(--mono);font-size:.72rem;color:var(--cyan);letter-spacing:.15em;}
+
+  /* ===== 设施条目 ===== */
+  .site{display:flex;gap:20px;align-items:flex-start;}
+  .site .code{font-family:var(--mono);color:var(--gold);font-size:.8rem;min-width:78px;padding-top:3px;}
+
+  /* ===== 精英图鉴 ===== */
+  .roster-group{margin-top:44px;}
+  .roster-group > .group-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;}
+  .roster-group > .group-head h2{margin:0;}
+  .roster-group > .group-head .mono{color:var(--muted);font-size:.8rem;letter-spacing:.2em;}
+  .roster-card .en{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;}
+  .roster-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+  .roster-meta span{font-family:var(--mono);font-size:.74rem;color:var(--cyan);border:1px solid var(--line);padding:4px 10px;border-radius:4px;}
+  .roster-card .arm{color:var(--text);font-size:.9rem;margin:8px 0;}
+  .roster-card .weak{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--danger);}
+  .roster-card .weak b{font-family:var(--mono);letter-spacing:.1em;margin-right:6px;}
+  .roster-cover{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;margin-bottom:16px;background:var(--bg2);}
+  .roster-cover img{width:100%;height:100%;object-fit:cover;display:block;}
+  .roster-cover.placeholder{display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:linear-gradient(135deg,var(--panel2),var(--bg2));}
+  .roster-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,11,18,.55));pointer-events:none;}
+
+  /* ===== 表单（静态展示） ===== */
+  .form-row{display:grid;gap:16px;margin-top:24px;}
+  .form-row input,.form-row select,.form-row textarea{
+    background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--text);
+    padding:13px 15px;font-family:inherit;font-size:.95rem;width:100%;
+  }
+  .form-row input:focus,.form-row textarea:focus{outline:none;border-color:var(--cyan);}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.82rem;}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .disclaimer{margin-top:12px;color:#62748a;font-size:.78rem;}
+
+  /* ===== 登录门禁页 ===== */
+  body.gate-on{overflow:hidden;}
+  #gate{
+    position:fixed;inset:0;z-index:1000;
+    display:flex;align-items:center;justify-content:center;padding:24px;
+    background:
+      linear-gradient(rgba(242,166,58,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(242,166,58,.05) 1px,transparent 1px),
+      radial-gradient(120% 100% at 50% 0%,rgba(242,166,58,.1),transparent 55%),
+      var(--bg);
+    background-size:44px 44px,44px 44px,cover,cover;
+    transition:opacity .5s ease,visibility .5s;
+  }
+  #gate.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  .gate-card{width:min(420px,100%);text-align:center;}
+  .gate-logo{height:88px;width:auto;margin:0 auto 26px;display:block;filter:drop-shadow(0 0 18px rgba(242,166,58,.25));}
+  .gate-title{font-family:var(--mono);letter-spacing:.32em;font-size:1.25rem;margin-bottom:8px;}
+  .gate-sub{color:var(--muted);font-size:.82rem;margin-bottom:30px;letter-spacing:.14em;}
+  .gate-field{margin-bottom:16px;text-align:left;}
+  .gate-field label{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--muted);margin-bottom:8px;}
+  .gate-field input{
+    width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;
+    color:var(--text);padding:13px 15px;font-family:inherit;font-size:.95rem;
+  }
+  .gate-field input:focus{outline:none;border-color:var(--cyan);}
+  .gate-btn{
+    width:100%;margin-top:10px;padding:14px;border:none;border-radius:6px;cursor:pointer;
+    background:var(--cyan);color:#1c1204;font-weight:700;letter-spacing:.2em;font-size:.95rem;
+    font-family:var(--mono);transition:background .2s;
+  }
+  .gate-btn:hover{background:#ffc257;}
+  .gate-btn:disabled{opacity:.7;cursor:wait;}
+  .gate-hint{margin-top:16px;color:#62748a;font-size:.75rem;}
+  .gate-loading{display:none;}
+  #gate.loading .gate-form{display:none;}
+  #gate.loading .gate-loading{display:block;}
+  .spinner{width:54px;height:54px;margin:0 auto 24px;border:2px solid var(--line);border-top-color:var(--cyan);border-radius:50%;animation:spin 1s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .gate-status{font-family:var(--mono);font-size:.85rem;color:var(--text);letter-spacing:.1em;margin-bottom:16px;min-height:1.4em;}
+  .gate-progress{height:4px;background:var(--panel2);border-radius:4px;overflow:hidden;}
+  .gate-progress i{display:block;height:100%;width:0;background:var(--cyan);box-shadow:0 0 12px rgba(242,166,58,.6);transition:width .25s;}
+  .gate-pct{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:10px;}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:900px){
+    .g3,.g4{grid-template-columns:repeat(2,1fr);}
+    .stats{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:680px){
+    .g2,.g3,.g4{grid-template-columns:1fr;}
+    h1{font-size:2rem;}
+    .nav-links{
+      position:absolute;top:66px;left:0;right:0;background:var(--bg2);
+      flex-direction:column;gap:0;display:none;border-bottom:1px solid var(--line);padding:8px 0;
+    }
+    .nav-links.open{display:flex;}
+    .nav-links li{padding:13px 6%;}
+    .menu-btn{display:block;}
+    .brand-banner{padding:26px 16px;margin-bottom:28px;}
+    .brand-banner img{height:92px;}
+  }
+</style>
+</head>
+<body class="gate-on">
+
+<div id="gate">
+  <div class="gate-card">
+    <img class="gate-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QNEWbim3FoJ7wOxTGdzcN6BEnrh" alt="HAAVK GROUP">
+    <div class="gate-title">HAAVK GROUP</div>
+    <div class="gate-sub">SECURE INTRANET ACCESS · 2035</div>
+    <div class="gate-form">
+      <div class="gate-field">
+        <label>USERNAME / 用户名</label>
+        <input id="gateUser" type="text" autocomplete="off" placeholder="输入代号或用户名">
+      </div>
+      <div class="gate-field">
+        <label>PASSWORD / 密码</label>
+        <input id="gatePass" type="password" placeholder="输入密码（演示可任意填写）">
+      </div>
+      <button class="gate-btn" id="gateBtn">登 录</button>
+      <div class="gate-hint">演示环境 · 无需真实账号，任意填写即可进入</div>
+    </div>
+    <div class="gate-loading">
+      <div class="spinner"></div>
+      <div class="gate-status" id="gateStatus">正在建立安全信道…</div>
+      <div class="gate-progress"><i id="gateBar"></i></div>
+      <div class="gate-pct" id="gatePct">0%</div>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#/home" class="brand">
+      <img class="mark" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q3jRbPu7LoTah4xxFwTcVaVCnBg" alt="HAAVK">
+      <span class="name">HAAVK<small>HAAVK GROUP · 2035</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#/home" data-route="home">首页</a></li>
+      <li><a href="#/about" data-route="about">集团</a></li>
+      <li><a href="#/business" data-route="business">业务版图</a></li>
+      <li><a href="#/tech" data-route="tech">核心科技</a></li>
+      <li><a href="#/network" data-route="network">全球设施</a></li>
+      <li><a href="#/roster" data-route="roster">精英图鉴</a></li>
+      <li><a href="#/join" data-route="join">加入我们</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2035 HAAVK GROUP · 资源平等型社会</div>
+    <div class="mono" style="color:var(--cyan-dim);">SECURE · CONNECT · ITERATE</div>
+  </div>
+  <div class="wrap disclaimer">
+    本站为粉丝向概念演示页面，角色、组织与设定均整理自游戏《三角洲行动》公开资料，非官方网站，不代表任何真实企业。
+  </div>
+</footer>
+
+<script>
+/* ================= 数据 ================= */
+const BUSINESS = [
+  {tag:"DIV-01", title:"计算与超算", desc:"面向全球的算力基础设施与预测型算法平台，支撑资源调配、气象推演与战略级模拟运算。", keys:["超算集群","预测算法","算力网络"]},
+  {tag:"DIV-02", title:"智能物流网络", desc:"集团业务起点。覆盖运输调度、仓储与跨境链路的全球物流体系，依托 AI 路径规划持续压缩成本。", keys:["全球调度","无人运输","供应链"]},
+  {tag:"DIV-03", title:"航天与能源", desc:"从卫星发射、轨道设施到聚变与核能实验基地，布局下一代能源与天基通信能力。", keys:["航天发射","核能实验","天网卫星"]},
+  {tag:"DIV-04", title:"防务与安保", desc:"由全球安全总监统筹的安保力量，承担设施护卫、要员保护与高价值资产防御任务。", keys:["设施安保","装甲单位","自主武器"]},
+  {tag:"DIV-05", title:"脑机接口 Relink", desc:"罗米修斯博士主导的前沿脑机项目，致力于神经增强、感知修复与人类能力的边界拓展。", keys:["神经修复","脑机增强","Relink"]}
+];
+
+const TECH = [
+  {tag:"T-01", title:"曼德尔砖 Mandelbrick", desc:"集团科技结晶，集成超算技术与 AI 算法的核心载体，内含资源平衡系统的关键模块，是各方争夺的高价值物资。"},
+  {tag:"T-02", title:"ERIAS 资源平等 AI 系统", desc:"Equal Resource Artificial Intelligence System，集团构想中资源平等型社会的决策中枢，负责全局资源预测与调配。"},
+  {tag:"T-03", title:"Relink 脑机接口", desc:"可帮助视障者恢复视觉、修复发声能力，并具备更深层神经增强潜力的脑机系统，原型机 Relink Alpha。"},
+  {tag:"T-04", title:"天网卫星系统", desc:"环绕全球的卫星网络，承担通信、监控与对地感知；其武器化潜力是各方博弈的焦点。"},
+  {tag:"T-05", title:"哈夫币", desc:"集团在阿萨拉地区发行的数字货币，在地缘动荡后成为当地流通性极强的结算工具。"}
+];
+
+const PEOPLE = [
+  {name:"雅各布·哈夫克", role:"FOUNDER / CEO", desc:"集团创始人与最高决策者。继承父母遗志，以技术推动资源平等型社会为终极愿景，坚信秩序与领导力是走向未来的前提。"},
+  {name:"巴希尔·瓦拉比", role:"CTO", desc:"2007 年加入后推动集团向前沿 AI 技术平台转型，是集团技术路线的核心架构者。"},
+  {name:"阿娜伊斯·德穆兰", role:"GLOBAL SECURITY DIRECTOR", desc:"前战斗机飞行员与宇航员。在袭击中失去一只眼睛与发声能力，后依靠集团科技重建，对集团高度忠诚，统筹全球安保部署。"},
+  {name:"罗米修斯博士（R 博士）", role:"RELINK 项目负责人", desc:"脑机科学家，从理想主义学者转向主张秩序与权威，主导 Relink 脑机研发，追求以科学引导人类命运。"},
+  {name:"哈德森", role:"EFFICIENCY MINISTER", desc:"效能派系代表，注重效率与推进速度，主导暗星计划等前沿能源项目，与安保派系存在路线分歧。"}
+];
+
+const SITES = [
+  {code:"HQ-01", name:"巴克什 · 哈夫克尖塔", desc:"阿萨拉重要海港城市，集团总部所在地。市中心矗立着高达 1500 米的哈夫克尖塔，为世界最高建筑。"},
+  {code:"ORB-02", name:"航天基地", desc:"由原阿萨拉航天中心改造而成的关键发射基地，承担卫星发射与轨道设施运维任务。"},
+  {code:"PRN-03", name:"潮汐监狱", desc:"建于南部海域孤岛、依托潮汐机制建造的军事级私营监狱，安保等级极高，收押各类罪犯与敌对人员。"},
+  {code:"DAM-04", name:"零号大坝", desc:"世界级水力发电装置，集团与阿萨拉皇室合作的起点，为全境供水供电的大型工程奇迹。"},
+  {code:"NRG-05", name:"核能实验基地", desc:"依托聚变技术新建的核能实验区域，被列为打造资源平等型社会的核心加速器。"},
+  {code:"HBR-06", name:"天际港算力中心", desc:"天网系统的算力枢纽之一，位于海床与港口设施之间，是战略级数据与通信节点。"}
+];
+
+const ROSTER_BOSSES = [
+  {code:"BOSS-01", name:"阿娜伊斯·德穆兰", en:"Anais Demoulain", role:"全球安全总监", zone:"航天基地", arm:"M700 狙击步枪 · 两辆自主战车协同", trait:"前飞行员与宇航员，依靠脑机重建视觉与发声；可在超视距外完成穿甲爆头，对集团高度忠诚。", weak:"依托战车协同作战，优先击毁伴随战车可大幅削弱其压制能力。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PSEcbz4vNoin2PxJ7I6cb8ldnYT"},
+  {code:"BOSS-02", name:"哈德森", en:"Hudson", role:"效能部长", zone:"航天基地 · 西区码头", arm:"金弹武器 · 智能战车 · 黑色闪光弹 / 延迟炸弹", trait:"以“明日资源，今日实现”为口号强势接管基地；金弹具备锁头攻击能力，可召唤增援并协同战车穿烟包夹。", weak:"需先清除精英卫队与战车、取得员工 A 卡方可进入其区域；注意规避闪光弹与延迟爆炸。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PKs0bTiP6opFmoxRa6ccjFBancb"},
+  {code:"BOSS-03", name:"典狱长 · 格赫罗斯", en:"Warden Gehros", role:"潮汐监狱典狱长", zone:"潮汐监狱", arm:"高射速 ASH-12 · 5 级头盔护甲", trait:"监狱中难度最高的首领单位，配备战斗滑铲、自动卧倒与横向锁头追踪，具备两段变身形态。", weak:"正面护甲覆盖极高，需利用其动作后摇与变身间隙集火输出。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RHhRbcFfcoNUa7x7esocZhSan6f"},
+  {code:"BOSS-04", name:"H1000", en:"H1000", role:"脑机战士", zone:"AZ3 核能基地", arm:"制式手枪 · 麻醉针", trait:"已完全接入集团神经指挥网络的脑机作战单位；麻醉针造成视野全黑后衔接处决，常以相同复制体成群出现。", weak:"复制体中需辨认真身；被针剂命中前保持距离、依托掩体打断其处决节奏。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TSAPbdfNGoVvHTx1LjGcjXXEnwd"},
+  {code:"BOSS-05", name:"蓝鹰直升机", en:"Blue Eagle", role:"空中巡逻单位", zone:"巴克什 · 巴别塔上空", arm:"机载火力 · 俯冲撞击", trait:"由罗米修斯博士下属驾驶的唯一空中首领单位，旋翼噪声会暴露方位；锁定后俯冲撞击可造成瞬时致命伤害。", weak:"趁俯冲间隙以导弹命中座舱，或使用大量持续火力将其击落。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NODDbnLYLo0vyLxgKC2cOvxqn8g"}
+];
+
+const ROSTER_ELITES = [
+  {code:"ELT-01", name:"喷火兵", en:"Flamethrower", role:"精英级 · 重型火力", zone:"多区域前沿阵地", arm:"火焰喷射器 · 3–4 级护甲 / 头盔", trait:"生命值约 450，瞬发持续火焰伤害并附加燃烧 debuff；火焰在墙面与地面留下持续燃烧区域，逼迫走位。", weak:"近距离打爆背后燃料罐会引发爆炸波及自身；身上着火需及时扑灭。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TiMwbr3fcoSEJPxnrYxcHn4zn3d"},
+  {code:"ELT-02", name:"盾兵", en:"Shieldbearer", role:"精英级 · 正面防护", zone:"要道与入口防线", arm:"防弹盾牌 · MP5 冲锋枪", trait:"生命值约 100，单发伤害低但以快速三连发点射持续输出；停下下蹲时获得近乎全覆盖的防弹面积。", weak:"盾牌观察窗可直接命中头部；其下蹲后无法移动，站立时也可选择射击腿部。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qupxb4WOko2hjvxvNqWcC6czniA"},
+  {code:"ELT-03", name:"机枪兵", en:"Machine Gunner", role:"精英级 · 火力压制", zone:"开阔地带与据点", arm:"M134N 加特林机枪 · 特制重型防弹盔甲", trait:"生命值约 550，穿戴 3–5 级头盔与重型护甲，以加特林扫射进行区域压制，正面减伤极高。", weak:"移动速度缓慢；击碎头盔后部分腿部无盔甲覆盖，绕后或修脚更为有效。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OiI6bRWIcoUVOFxWDkacDPH2nTf"},
+  {code:"ELT-04", name:"狙击兵", en:"Marksman", role:"精英级 · 远程狙杀", zone:"高点与隐蔽哨位", arm:"栓狙 / 连狙两款", trait:"占据高点隐蔽部署；栓狙命中胸部伤害极高，连狙射速快、容错高，露身位即可能被打残。", weak:"位置暴露后自身相对脆弱，利用烟雾与地形机动接近后反制。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mg38bNwzrok4baxlgtwcaHD3nBa"},
+  {code:"ELT-05", name:"精英卫队", en:"Elite Guard", role:"精锐护卫", zone:"首领区域外围", arm:"全自动 M4A1 · 四级弹", trait:"四头四甲编制，随首领与智能战车协同巡逻，是挑战高阶首领前必须清除的前置护卫力量。", weak:"以分割围歼方式逐一击破，优先配合 EMP / 烟雾打乱其协同阵型。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ubpxb9wgtomVdUxUft1cwjbJnKc"},
+  {code:"ELT-06", name:"普通步兵", en:"Infantry", role:"制式作战单位", zone:"各设施全域部署", arm:"冲锋枪 / 霰弹枪", trait:"部署最广的基础单位：冲锋枪负责中距离压制，霰弹兵固守拐角；会边撤退边射击，近身可发动肘击。", weak:"单体强度有限，注意拐角预瞄与近身肘击提示，避免被围在狭小空间。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AnNHbyBjZoV0EUxgdJCcTvVUnme"}
+];
+
+const TIMELINE = [
+  {yr:"1993", title:"创伤与起点", desc:"雅各布·哈夫克的父母在人道主义救援中遇袭身亡，幼年幸存，改变世界的决心由此埋下。"},
+  {yr:"2007", title:"技术转型", desc:"CTO 巴希尔·瓦拉比加入，集团开始布局前沿 AI 技术平台。"},
+  {yr:"2009", title:"启发动力物流", desc:"集团前身以面向运输企业的物流软件量产起家，逐步积累全球网络。"},
+  {yr:"2029", title:"航天基地与 Relink", desc:"航天基地建成投用，脑机研发项目 Relink 同步启动；同年航天城开幕遇袭，安保格局重塑。"},
+  {yr:"2035", title:"哈夫克集团 · 实验田", desc:"集团成为全球市值第一的科技巨头，与阿萨拉当局合作，将该地区作为资源平等型社会的首个试验场。"}
+];
+
+/* ================= 视图 ================= */
+const BRAND_LOGO = "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QNEWbim3FoJ7wOxTGdzcN6BEnrh";
+const brandBanner = ()=>`<div class="brand-banner"><img src="${BRAND_LOGO}" alt="HAAVK GROUP"></div>`;
+
+const VIEWS = {
+  home(){
+    return `
+    <section class="hero hero-banner page">
+      <div class="wrap">
+        <div class="stamp"><span class="dot"></span> HAAVK CORPORATION · SYSTEM ONLINE · 2035</div>
+        <h1>以科技重塑秩序，<br>迈向<span class="accent">资源平等型社会</span>。</h1>
+        <p class="lead">哈夫克集团业务覆盖计算、物流、人工智能、航天能源与防务安保，致力于以前沿技术改善全球公民的生活——这是我们对未来的承诺。</p>
+        <div class="btn-row">
+          <a href="#/about" class="btn btn-primary">了解集团</a>
+          <a href="#/business" class="btn btn-ghost">查看业务版图</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="num">#01</div><div class="lbl">全球市值科技巨头</div></div>
+          <div class="stat"><div class="num">05</div><div class="lbl">核心事业板块</div></div>
+          <div class="stat"><div class="num">1500m</div><div class="lbl">总部 · 哈夫克尖塔</div></div>
+          <div class="stat"><div class="num">ERIAS</div><div class="lbl">资源平等 AI 中枢</div></div>
+        </div>
+      </div>
+    </section>
+    <section class="page" style="padding-top:10px;">
+      <div class="wrap">
+        <div class="eyebrow">CORE BUSINESS</div>
+        <h2>事业板块</h2>
+        <div class="grid g3" style="margin-top:26px;">
+          ${BUSINESS.slice(0,3).map(b=>`
+            <a href="#/business" class="card">
+              <span class="corner tl"></span><span class="corner br"></span>
+              <div class="tag">${b.tag}</div>
+              <h3>${b.title}</h3><p>${b.desc}</p>
+            </a>`).join("")}
+        </div>
+        <div class="btn-row" style="margin-top:30px;">
+          <a href="#/roster" class="btn btn-primary btn-lg">查看精英图鉴 →</a>
+        </div>
+      </div>
+    </section>`;
+  },
+
+  about(){
+    return `
+    <section class="page">
+      <div class="wrap">
+        ${brandBanner()}
+        <div class="eyebrow">ABOUT HAAVK</div>
+        <h1>集团愿景</h1>
+        <p class="lead">哈夫克相信，资源的错配与分配失衡是诸多冲突的根源。集团以计算、AI 与工程能力为工具，探索一个资源按需匹配、个体生活得到改善的平等社会。从物流软件起步，到超算、航天与脑机，每一步都服务于这一终极愿景。</p>
+
+        <h2 style="margin-top:56px;">发展历程</h2>
+        <div class="timeline">
+          ${TIMELINE.map(t=>`
+            <div class="tl-item">
+              <div class="yr mono">${t.yr}</div>
+              <h3>${t.title}</h3><p>${t.desc}</p>
+            </div>`).join("")}
+        </div>
+
+        <h2 style="margin-top:56px;">核心成员</h2>
+        <div class="grid g3" style="margin-top:26px;">
+          ${PEOPLE.map(p=>`
+            <div class="card person">
+              <div class="avatar">◈</div>
+              <div class="role">${p.role}</div>
+              <h3>${p.name}</h3><p>${p.desc}</p>
+            </div>`).join("")}
+        </div>
+      </div>
+    </section>`;
+  },
+
+  business(){
+    return `
+    <section class="page">
+      <div class="wrap">
+        ${brandBanner()}
+        <div class="eyebrow">BUSINESS PORTFOLIO</div>
+        <h1>业务版图</h1>
+        <p class="lead">五大事业板块协同运转，构成从底层算力、物流链路到前沿科技与安全保障的完整体系。</p>
+        <div class="grid g2" style="margin-top:34px;">
+          ${BUSINESS.map(b=>`
+            <div class="card">
+              <span class="corner tl"></span><span class="corner br"></span>
+              <div class="tag">${b.tag}</div>
+              <h3>${b.title}</h3><p>${b.desc}</p>
+              <div class="tags" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+                ${b.keys.map(k=>`<span class="mono" style="font-size:.75rem;color:var(--cyan);border:1px solid var(--line);padding:4px 10px;border-radius:4px;">${k}</span>`).join("")}
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </section>`;
+  },
+
+  tech(){
+    return `
+    <section class="page">
+      <div class="wrap">
+        ${brandBanner()}
+        <div class="eyebrow">CORE TECHNOLOGY</div>
+        <h1>核心科技</h1>
+        <p class="lead">支撑集团愿景的关键技术体系，也是各方关注与博弈的焦点。</p>
+        <div class="grid g2" style="margin-top:34px;">
+          ${TECH.map(t=>`
+            <div class="card">
+              <div class="tag mono">${t.tag}</div>
+              <h3>${t.title}</h3><p>${t.desc}</p>
+            </div>`).join("")}
+        </div>
+      </div>
+    </section>`;
+  },
+
+  network(){
+    return `
+    <section class="page">
+      <div class="wrap">
+        ${brandBanner()}
+        <div class="eyebrow">GLOBAL FACILITIES</div>
+        <h1>全球设施网络</h1>
+        <p class="lead">从总部尖塔到航天基地、离岸监狱与能源枢纽，集团设施遍布战略要地与高价值资源区域。</p>
+        <div class="grid g2" style="margin-top:34px;">
+          ${SITES.map(s=>`
+            <div class="card site">
+              <div class="code">${s.code}</div>
+              <div><h3>${s.name}</h3><p>${s.desc}</p></div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </section>`;
+  },
+
+  roster(){
+    const shield = `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.4" opacity=".7"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><circle cx="12" cy="10" r="2.4"/></svg>`;
+    const card = (u)=>{
+      const cover = u.img
+        ? `<div class="roster-cover"><img src="${u.img}" alt="${u.name}"></div>`
+        : `<div class="roster-cover placeholder">${shield}</div>`;
+      return `
+      <div class="card roster-card">
+        <span class="corner tl"></span><span class="corner br"></span>
+        ${cover}
+        <div class="tag">${u.code}</div>
+        <h3>${u.name} <span class="en">${u.en}</span></h3>
+        <div class="roster-meta"><span>${u.role}</span><span>${u.zone}</span></div>
+        <div class="arm">▸ ${u.arm}</div>
+        <p>${u.trait}</p>
+        <div class="weak"><b>弱点</b>${u.weak}</div>
+      </div>`;
+    };
+    return `
+    <section class="page">
+      <div class="wrap">
+        ${brandBanner()}
+        <div class="eyebrow">ROSTER ARCHIVES</div>
+        <h1>精英图鉴</h1>
+        <p class="lead">集团在各设施部署的首领级单位与精英兵种档案，含编制定位、武装配置、作战特征与可利用的弱点。</p>
+
+        <div class="roster-group">
+          <div class="group-head"><h2>阵营首领</h2><span class="mono">FIELD BOSSES</span></div>
+          <div class="grid g2">${ROSTER_BOSSES.map(card).join("")}</div>
+        </div>
+
+        <div class="roster-group">
+          <div class="group-head"><h2>精英兵种</h2><span class="mono">ELITE UNITS</span></div>
+          <div class="grid g3">${ROSTER_ELITES.map(card).join("")}</div>
+        </div>
+      </div>
+    </section>`;
+  },
+
+  join(){
+    return `
+    <section class="page">
+      <div class="wrap" style="max-width:760px;">
+        ${brandBanner()}
+        <div class="eyebrow">JOIN HAAVK</div>
+        <h1>加入我们</h1>
+        <p class="lead">集团在 AI 研发、航天工程、脑机科学、安保行动与后勤物流等方向持续招募人才。提交资料后，集团 HR 将与你联系。</p>
+        <div class="grid g3" style="margin:26px 0;">
+          ${["AI 与算法","航天与能源","安保行动","脑机科学","工程制造","物流调度"].map(j=>`
+            <div class="card" style="padding:18px;text-align:center;"><h3 style="margin:0;font-size:1rem;">${j}</h3></div>`).join("")}
+        </div>
+        <form class="form-row" onsubmit="return false;">
+          <input type="text" placeholder="姓名 / 代号">
+          <input type="text" placeholder="联系方式（邮箱或终端编号）">
+          <select>
+            <option>意向方向</option>
+            <option>AI 与算法</option><option>航天与能源</option><option>安保行动</option>
+            <option>脑机科学</option><option>工程制造</option><option>物流调度</option>
+          </select>
+          <textarea rows="4" placeholder="简述你的专长与经历……"></textarea>
+          <div><button class="btn btn-primary" type="submit">提交申请</button></div>
+        </form>
+        <p class="disclaimer" style="margin-top:18px;">注：此表单为静态演示，不会真实提交或保存任何信息。</p>
+      </div>
+    </section>`;
+  }
+};
+
+/* ================= 路由 ================= */
+const app = document.getElementById("app");
+function currentRoute(){
+  const h = location.hash.replace("#/","") || "home";
+  return VIEWS[h] ? h : "home";
+}
+function render(){
+  const r = currentRoute();
+  app.innerHTML = (VIEWS[r] || VIEWS.home)();
+  document.querySelectorAll(".nav-links a").forEach(a=>{
+    a.classList.toggle("active", a.dataset.route === r);
+  });
+  window.scrollTo({top:0,behavior:"auto"});
+  document.getElementById("navLinks").classList.remove("open");
+}
+window.addEventListener("hashchange", render);
+
+document.getElementById("menuBtn").addEventListener("click", ()=>{
+  document.getElementById("navLinks").classList.toggle("open");
+});
+
+/* ================= 登录门禁（纯前端演示，无真实校验 / 接口） ================= */
+const gate = document.getElementById("gate");
+const gateBtn = document.getElementById("gateBtn");
+const gateBar = document.getElementById("gateBar");
+const gatePct = document.getElementById("gatePct");
+const gateStatus = document.getElementById("gateStatus");
+let booted = false;
+
+gateBtn.addEventListener("click", ()=>{
+  if(booted) return;
+  booted = true;
+  gateBtn.disabled = true;
+  gate.classList.add("loading");
+
+  const stages = [
+    [30, "正在建立安全信道…"],
+    [60, "校验身份凭证…"],
+    [85, "同步战术档案…"],
+    [101, "接入 HAAVK 内网…"]
+  ];
+  let p = 0;
+  const timer = setInterval(()=>{
+    p += Math.random() * 9 + 4;
+    if(p >= 100){
+      p = 100;
+      clearInterval(timer);
+      finishBoot();
+    }
+    gateBar.style.width = p + "%";
+    gatePct.textContent = Math.floor(p) + "%";
+    const s = stages.find(x => p < x[0]);
+    if(s) gateStatus.textContent = s[1];
+  }, 130);
+});
+
+function finishBoot(){
+  gateStatus.textContent = "校验通过 · 欢迎回来";
+  setTimeout(()=>{
+    gate.classList.add("hidden");
+    document.body.classList.remove("gate-on");
+    render();
+  }, 500);
+}
+
+/* 回车提交：在用户名/密码框按回车等价于点击登录 */
+["gateUser","gatePass"].forEach(id=>{
+  document.getElementById(id).addEventListener("keydown", e=>{
+    if(e.key === "Enter") gateBtn.click();
+  });
+});
+</script>
+</body>
+</html>
